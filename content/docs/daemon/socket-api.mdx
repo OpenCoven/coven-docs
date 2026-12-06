@@ -26,7 +26,7 @@ For the local access posture, see [Daemon security](/docs/daemon/security).
 
 A newer owner-local daemon can advertise `sessionClaudeWriteScope: true` for the separate Claude `writeScope` launch document. TCP reports false and refuses the field. This flag describes parsing availability, not local runtime qualification or an authority grant; missing means unavailable. The document and execution profile are described under [Claude scoped writes](/docs/cli/run#claude-scoped-writes).
 
-Mission scopes are optional project-read declarations that are validated and stored without enabling M0 dispatch. See [Familiar missions](/docs/reference/automations#familiar-missions) for bounds and the unchanged unavailable outcome.
+Mission scopes are optional at submission, but a mission without them cannot launch through the trusted read-only adapter. A supported daemon validates project-read scopes and enforces them at dispatch. See [Familiar missions](/docs/reference/automations#familiar-missions) for bounds, capability negotiation, and the source-versus-release qualification.
 
 ## Internal mobile connection diagnostics
 

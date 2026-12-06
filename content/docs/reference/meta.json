@@ -5,6 +5,7 @@
   "icon": "LuCode",
   "pages": [
     "api",
+    "api-contract",
     "automations",
     "automations-lifecycle",
     "automations-scheduling",

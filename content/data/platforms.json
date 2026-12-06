@@ -3,11 +3,11 @@
   "provenance": {
     "sourceId": "coven-runtime-contract",
     "repo": "OpenCoven/coven",
-    "verifiedCommit": "09e656717f8d8c2e031847122edd979a4754ed90",
+    "verifiedCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
     "sourceBlobs": [
       {
         "path": "crates/coven-cli/engine.lock",
-        "blob": "3cc61f5eeffa62bfd16594b32a69da179cbcbcb3"
+        "blob": "365d9d3f1137a08bad659916eea9598bced44e55"
       },
       {
         "path": "npm/coven/bin/coven.js",
