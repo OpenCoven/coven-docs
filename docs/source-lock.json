@@ -5,8 +5,8 @@
       "id": "coven-runtime-contract",
       "repo": "OpenCoven/coven",
       "ref": "main",
-      "verifiedAt": "2026-11-11T12:59:55Z",
-      "verifiedCommit": "09e656717f8d8c2e031847122edd979a4754ed90",
+      "verifiedAt": "2026-12-06T16:29:59Z",
+      "verifiedCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
       "sections": [
         "guide",
         "cli",

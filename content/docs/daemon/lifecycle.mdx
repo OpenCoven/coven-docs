@@ -74,6 +74,15 @@ reopen the store under the selected state directory, and serve the same
 
 `stop` shuts down the background daemon. Live sessions should be treated conservatively: clients must not assume a stopped daemon means a harness completed its work. Reattach or inspect the session ledger after starting the daemon again.
 
+On newer Windows builds, the stop client requires the daemon's
+`lifecycleShutdown: "observed-workers-v1"` health capability, an identity-bound
+shutdown acknowledgement, and observed process exit within the existing
+deadline. A timeout, malformed response, or identity change does not fall back
+to terminating the root process. Legacy termination is permitted only when
+the capability is absent and the authenticated same-instance pipe explicitly
+returns `404` or `405`; older Windows and non-Windows daemons omit the
+capability.
+
 ## Running under a service manager
 
 Coven ships supervision recipes in the main repo, and their names are the convention to follow:

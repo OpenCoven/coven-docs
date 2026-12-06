@@ -36,6 +36,11 @@
           "docsUrl": "https://docs.opencoven.ai/docs/cli/daemon"
         },
         {
+          "name": "host",
+          "summary": "Reconcile a local Castle folder or run an independent peer",
+          "docsUrl": "https://docs.opencoven.ai/docs/reference/api-contract#host-folder-sync"
+        },
+        {
           "name": "status",
           "summary": "Show what's happening across your coven: daemon, sessions, familiars, skills, research, hub",
           "docsUrl": "https://docs.opencoven.ai/docs/cli/observe"
