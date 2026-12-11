@@ -75,6 +75,12 @@ These are the contract's normative statements. Upstream's conformance manifest l
 
 The scheduler may move an occurrence from `recovery_required` to `failed` once the latest attempt, already immutable as `ambiguous` after an unconfirmed stop, has durable terminal session evidence and no run cancellation remains `requested` or `stopping`. It settles the run `failed` and releases the stop fence without opening work. This narrow automatic settlement does not retry the ambiguous attempt or grant an operator permission to rerun side effects; other recovery cases retain their explicit recovery gate.
 
+For a run's own expired timeout fence, durable terminal session evidence can
+settle the attempt as `timed_out` and the run and occurrence as `failed` by the
+deadline rule, releasing that fence in the same transaction when exactly one
+active attempt is on the fenced session and its deadline is readable. An
+expired recovery or cancellation fence still records an unknown stop.
+
 ## Related
 
 - [Coven automations](/docs/reference/automations) for the actions, their results, and recovery.
