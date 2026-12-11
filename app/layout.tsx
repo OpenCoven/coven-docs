@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import 'fumadocs-ui/style.css';
-import 'fumadocs-ui/components/image-zoom2.css';
+import 'fumadocs-ui/components/image-zoom.css';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
