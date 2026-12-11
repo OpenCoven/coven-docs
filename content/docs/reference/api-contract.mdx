@@ -1,0 +1,66 @@
+---
+title: "Host folder sync"
+description: "Owner-local API and CLI reference for reconciling a Castle folder with an authenticated peer."
+---
+
+The `coven host` commands reconcile a local Castle folder with a peer. This
+source-build feature may not be present in a released binary. The daemon
+advertises `capabilities.hostSync: true` over owner-local IPC; an absent or
+false value means the client must stop before sending host operations. Host
+routes refuse TCP callers. File contents travel only through the authenticated
+peer protocol.
+
+```sh
+coven host init --root /path/to/folder
+coven host connect --token-file /private/path/token http://127.0.0.1:8765
+coven host sync
+coven host status
+coven host watch
+coven host resolve files/note --local
+```
+
+`--castle <id>` selects a named Castle; it defaults to `demo`. `connect`
+requires a protected token file. `resolve` requires exactly one of `--local`,
+`--remote`, or `--merged <file>`. Inspect the current command's `--help`
+before serving a peer or resolving conflicts.
+
+## Host folder sync
+
+The local API accepts these owner-local operations:
+
+| Method and route | Request | Result |
+| --- | --- | --- |
+| `POST /api/v1/host/init` | `{"root":"/absolute/folder"}` | `{"ok":true}` |
+| `POST /api/v1/host/connect` | `{"url":"http://127.0.0.1:8765","tokenFile":"/absolute/private/token"}` | `{"ok":true}` |
+| `POST /api/v1/host/sync` | Empty | `202` with a run-ticket id |
+| `POST /api/v1/host/result` | `{"id":"<uuid>"}` | `202` while running; `200` with the result when complete |
+| `GET /api/v1/host/status` | Empty | Local phase, pending work, conflicts, recovery paths, and displaced-file versions |
+| `POST /api/v1/host/watch` | Empty | Latest reconciliation result, or `{"phase":"syncing"}` before one exists |
+| `POST /api/v1/host/resolve` | Path and a local, remote, or merged choice | `202` with a run-ticket id |
+
+These routes select `demo`. Named Castles use the same operations under
+`/api/v1/host/castles/<id>/`; status includes the selected Castle id. Each
+Castle runs sync and resolution serially. Resolution tickets preserve
+submission order, and a subsequent sync observes the prior resolution. The
+daemon retains the 32 most recent completed tickets per Castle in the current
+process; expired or unknown tickets return `404`.
+
+A watcher renews its eight-second lease through the watch route. Polling runs
+every two seconds while watched and backs off to 30 seconds when offline.
+Outstanding transfers finish after the final watcher leaves. A successful
+response can still report `offline` or `needs attention`; inspect `phase` and
+`error` before treating the folder as synchronized.
+
+Invalid JSON, unknown fields, and malformed tickets return `400`; non-owner
+transport returns `403`; unknown routes or tickets return `404`; unsupported
+methods return `405`. Queue, configuration, or resolution conflicts return
+`409`, and a missing worker returns `503`. Configuration changes are refused
+while sync or resolution work is active.
+
+The daemon keeps the demo database under the profile's `host` directory and
+named Castle state under `castles/<id>`. On Linux, a new default profile
+recognizes the stopped Python client's existing
+`~/.local/state/coven-host/client/client.sqlite` when no client database exists.
+`COVEN_HOST_STATE` selects an explicit absolute state directory. See the
+[pinned upstream contract](https://github.com/OpenCoven/coven/blob/0050dc5a7a717d6759dc2807dd6e6b305858dbcf/docs/API-CONTRACT.md#host-folder-sync)
+for exact request schemas and error bodies.
