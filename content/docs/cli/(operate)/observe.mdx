@@ -42,6 +42,22 @@ coven calls <call-id>      # one call in detail
 
 Each command's empty state points at the file or flow that populates it, so a fresh install can navigate the ecosystem without reading source.
 
+## Relay configuration recovery
+
+The optional mobile relay transport is experimental. `coven memory mobile relay status --json` reports saved configuration rather than live connectivity. If `mobile/relay.json` under `COVEN_HOME` is corrupt, oversized or uses an unsupported version, configuration commands fail closed and name the recovery command. JSON decoding errors report the category and line/column without reproducing saved field names or values.
+
+In a Coven build that includes the relay reset command, inspect its help and explicitly confirm discarding relay settings:
+
+```bash
+coven memory mobile relay reset --help
+coven memory mobile relay reset --yes
+coven memory mobile relay status --json
+```
+
+`--yes` confirms removing all relay endpoints and their configured certificate trust. Reset writes a disabled configuration with no endpoints; running relay connections close when the daemon reloads it. Device keys, host identity, paired devices, grants and direct gateway settings are retained. Without `--yes`, reset refuses to change configuration. Filesystem protections still apply: reset rejects symlinks, non-regular files and unsafe permissions. It does not repair those conditions.
+
+After reset, add the intended WSS endpoint again with `coven memory mobile relay add --endpoint wss://relay.example.test/ws`. Relay access stays disabled until explicitly enabled with `coven memory mobile relay enable`, which requires an existing host identity. Restart the daemon to apply initial enablement. No relay endpoint is selected automatically.
+
 ## Log retention
 
 `coven logs prune` applies both local retention windows: raw artifacts (short window) and redacted session events.
@@ -91,13 +107,12 @@ coven memory mobile relay disable
 coven memory mobile relay remove --endpoint wss://relay.example.test/ws
 ```
 
-At most four endpoints are retained. An explicit CA list replaces public roots for that endpoint while retaining hostname checks; it never disables TLS verification or changes pinned device identities. `add` preserves current enablement, `remove` disables access when the last endpoint is removed, and `enable` requires an existing host identity. Enabling relay access on an already-running daemon requires restart; disable and endpoint/trust changes cancel affected live workers. Status reports configuration counts and enablement, not live connectivity, broker URLs, rooms, credentials, or successful device acceptance. Direct HTTPS listener configuration is separate. Native fixtures and the [source transport contract](https://github.com/OpenCoven/coven/blob/33b366a7c81093d1e579306e136dc5d3aa7a9179/crates/coven-cli/src/mobile_memory/transport/README.md) do not establish real mobile/network acceptance or waive independent review.
+At most four endpoints are retained. An explicit CA list replaces public roots for that endpoint while retaining hostname checks; it never disables TLS verification or changes pinned device identities. `add` preserves current enablement, `remove` disables access when the last endpoint is removed, and `enable` requires an existing host identity. Enabling relay access on an already-running daemon requires restart; disable and endpoint/trust changes cancel affected live workers. Status reports configuration counts and enablement, not live connectivity, broker URLs, rooms, credentials, or successful device acceptance. Direct HTTPS listener configuration is separate. Native fixtures and the [source transport contract](https://github.com/OpenCoven/coven/blob/0050dc5a7a717d6759dc2807dd6e6b305858dbcf/crates/coven-cli/src/mobile_memory/transport/README.md) do not establish real mobile/network acceptance or waive independent review.
 
-The current source implementation adds version-2 counter-based rendezvous
-routing and authenticated direct handover/recovery. The v1 protocol remains
-available only where no v2 handover has established its durable protocol floor;
-this is still experimental source-build behavior, not evidence of a shipped
-mobile client or real-device/network acceptance. Transport-owned buffers are
-zeroized where implemented, but Snow and serialized provisioning/handover copies
-are not guaranteed to be erased from process memory. Do not treat cancellation
-or buffer zeroization as protection against process-memory disclosure.
+### Returning-device v2 and migration limits
+
+Newer experimental source builds use durable per-device routing generations and counters for direct and relay transport. Once a pairing adopts v2, missing, corrupt or fenced state refuses access; it never falls back to legacy routing. The daemon uses a four-counter rendezvous window and one shared listener budget of at most 512 rooms. `listenerLimit` in the private version-1 relay configuration may reduce that ceiling, including to zero. A configured budget is a resource limit, not permission to connect or a guarantee of availability. Lowering the limit restricts new listener acquisition; existing listeners remain until released. Use `coven memory mobile relay disable` to close live relay access through the reload path. V2 prepare, acknowledge, resync and recover controls require authenticated direct ingress. The four-counter window has an accepted availability edge: sufficiently advanced or lost attempts can require explicit direct resync rather than seamless relay recovery.
+
+An enabled pinned HTTPS gateway can also accept direct WSS at `/ws`, with fresh endpoint authentication and current-grant checks. Direct/relay migration retains one pairing and the exact signed pending operation. A failed candidate leaves the old channel selected; a successful handoff does not make an old-channel failure authoritative over the replacement. An exchange error leaves the operation outcome uncertain: reconcile its effect before deciding to retry. A replay refusal does not prove that the original operation had no effect. This interface supplies no automatic application retry, persistent client queue or automatic LAN discovery.
+
+Private routing files intentionally retain restart material. CLI-owned zeroizing buffers do not erase copies inside the locked Noise dependency or plaintext HTTP/JSON serialization, swap, crash dumps or other system copies. Keep provisioning inside pinned authenticated transport and out of logs. These native helpers and controlled local fixtures are not a shipped mobile client, physical Wi-Fi/cellular acceptance or independent security certification. For an old snapshot, use the separate [mobile authority restore procedure](/docs/cli/device#experimental-mobile-authority-restore); copying files alone cannot establish current authority.

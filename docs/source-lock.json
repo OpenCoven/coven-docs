@@ -5,8 +5,8 @@
       "id": "coven-runtime-contract",
       "repo": "OpenCoven/coven",
       "ref": "main",
-      "verifiedAt": "2026-11-10T12:56:49Z",
-      "verifiedCommit": "33b366a7c81093d1e579306e136dc5d3aa7a9179",
+      "verifiedAt": "2026-12-06T16:29:59Z",
+      "verifiedCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
       "sections": [
         "guide",
         "cli",
@@ -127,7 +127,25 @@
         "crates/coven-cli/src/mobile_memory/transport/authority.rs",
         "crates/coven-cli/src/mobile_memory/transport/README.md",
         "crates/coven-cli/src/mobile_memory/gateway/relay_runtime.rs",
-        "crates/coven-cli/src/mobile_memory/identity.rs"
+        "crates/coven-cli/src/mobile_memory/identity.rs",
+        "crates/coven-cli/src/chat_workspace_policy.rs",
+        "crates/coven-cli/src/pty_runner.rs",
+        "crates/coven-cli/src/mobile_memory/mod.rs",
+        "crates/coven-cli/src/mobile_memory/gateway.rs",
+        "crates/coven-cli/src/mobile_memory/transport/connection.rs",
+        "crates/coven-cli/src/mobile_memory/transport/routing.rs",
+        "crates/coven-cli/src/mobile_memory/transport/routing/channel.rs",
+        "crates/coven-cli/src/mobile_memory/transport/migration.rs",
+        "crates/coven-cli/src/mobile_memory/transport/storage/v2.rs",
+        "crates/coven-cli/src/mobile_memory/transport/storage/v2/device.rs",
+        "crates/coven-cli/src/mobile_memory/transport/storage/v2/restore.rs",
+        "crates/coven-cli/src/mobile_memory/transport/storage/v2/restore/export.rs",
+        "crates/coven-cli/src/mobile_memory/transport/storage/v2/restore/install.rs",
+        "crates/coven-cli/src/mobile_memory/transport/storage/v2/restore/install/source.rs",
+        "crates/coven-cli/src/mobile_memory/gateway/relay_runtime/counter.rs",
+        "crates/coven-cli/src/mobile_memory/gateway/relay_runtime/budget.rs",
+        "crates/coven-client/src/discovery.rs",
+        "crates/coven-client/src/http.rs"
       ]
     }
   ]

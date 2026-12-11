@@ -2,34 +2,26 @@
   "schemaVersion": 1,
   "sourceId": "coven-runtime-contract",
   "repo": "OpenCoven/coven",
-  "verifiedCommit": "33b366a7c81093d1e579306e136dc5d3aa7a9179",
+  "verifiedCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
   "capture": {
     "command": "coven help --all --json",
-    "cliVersion": "coven v0.4.11-3-g0637b84c (engine coven-code 0.8.0, pinned 0.8.0)",
-    "sourceCommit": "0637b84c9f8c2028c47f78e87834e750bbb81924",
-    "sha256": "3c5eb5c42dcdd102dcad63aaeef3a500ac24c50c68839baa623d5f8ec0383905",
+    "cliVersion": "coven audit-0050dc5a7a717d6759dc2807dd6e6b305858dbcf (engine not installed, pinned 0.9.3)",
+    "sourceCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
+    "sha256": "22b8d82c687ccefa2cffbb2a0d57409fd7cb9a8a30b4a89020b02539614592f7",
     "repeatOutputIdentical": true
   },
   "groupCount": 6,
-  "commandCount": 44,
+  "commandCount": 45,
   "sourceBlobs": [
     {
       "path": "crates/coven-cli/src/help.rs",
-      "verifiedBlob": "36d7d0b3269c0effd6d42216ccda55d7a05cb798",
-      "capturedSourceBlob": "36d7d0b3269c0effd6d42216ccda55d7a05cb798"
+      "verifiedBlob": "69ad5b0e3fc619b63e171d606aeb9f4e9914dbdd",
+      "capturedSourceBlob": "69ad5b0e3fc619b63e171d606aeb9f4e9914dbdd"
     },
     {
       "path": "crates/coven-cli/src/main.rs",
-      "verifiedBlob": "28df482c6360fb4528b0f76b78127230f125b06a",
-      "capturedSourceBlob": "8c9f4fb32da55ffd2061a605c9c39f3345b51b80"
+      "verifiedBlob": "77f0e956264569e0e933b9781756a77e9cb552bb",
+      "capturedSourceBlob": "77f0e956264569e0e933b9781756a77e9cb552bb"
     }
-  ],
-  "helpImpactReview": {
-    "path": "crates/coven-cli/src/main.rs",
-    "capturedSourceBlob": "8c9f4fb32da55ffd2061a605c9c39f3345b51b80",
-    "verifiedBlob": "28df482c6360fb4528b0f76b78127230f125b06a",
-    "verifiedCommit": "33b366a7c81093d1e579306e136dc5d3aa7a9179",
-    "reviewedCommit": "304f14fa65c64697a92e39b0fc760bb788fb4b4b",
-    "impact": "Only doctor diagnostics changed; the command registry and help output did not."
-  }
+  ]
 }

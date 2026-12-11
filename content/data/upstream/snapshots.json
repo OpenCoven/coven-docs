@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "sourceId": "coven-runtime-contract",
   "repo": "OpenCoven/coven",
-  "verifiedCommit": "33b366a7c81093d1e579306e136dc5d3aa7a9179",
+  "verifiedCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
   "files": [
     {
       "path": "spec/coven-automations/v1/state-machines.json",
       "local": "content/data/upstream/coven-automations-v1/state-machines.json",
-      "blob": "244bbbc012fe0a889db0da05f87aae5574147654"
+      "blob": "65a0f07401b04977675ded778e31a60b9cca2bf3"
     },
     {
       "path": "conformance/automations/runner/rrule-vocabulary.vectors.json",
@@ -92,7 +92,7 @@
     {
       "path": "crates/coven-cli/Cargo.toml",
       "local": "content/data/upstream/coven-cli/Cargo.toml",
-      "blob": "56602d225421064347ff35169b6b01381a0d3d32"
+      "blob": "1ff5b2a176a48cd214e96e0d052fde08467fc086"
     }
   ]
 }
