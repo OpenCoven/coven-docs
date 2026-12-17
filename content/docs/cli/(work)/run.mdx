@@ -60,6 +60,10 @@ coven run codex "prepare release notes" --detach
 
 Detached mode is intentionally narrow. Most users should launch a live harness and then manage it through [Sessions](/docs/cli/sessions).
 
+## Keeping a final reply
+
+When `coven run --help` lists `--retain-final-reply`, opt in only if the final reply should persist. This option requires a native streaming harness. It retains a confirmed, redacted final assistant reply for this query. Treat persisted replies as private even after redaction. To record a handoff between familiars, see [the Calls ledger](/docs/cli/observe#roster-skills-memory-research-calls).
+
 ## Claude scoped writes
 
 Newer source builds accept `--write-scope <file>` for Claude streamed launches. This is a separate owner-authorized write set; it cannot be combined with `--permission` or `--add-dir`, used with another harness, or used for a detached launch. Check your installed build's help and the daemon's owner-local `sessionClaudeWriteScope` capability before using it. Capability discovery advertises parsing, not a qualified local executable or a grant.

@@ -75,7 +75,7 @@ A successful action returns `ok: true`, `accepted: true`, and `status: "complete
 
 ## Supported actions
 
-The daemon advertises 43 `coven.automations.*` action ids. Unversioned actions and the definition, run, occurrence, health, and scheduler reads return their data in `event.payload`. Versioned commands, event pages, and receipt reads return it in a top-level `result`; a versioned command that commits also returns an event.
+The reviewed source advertises 61 `coven.automations.*` actions. The tables cover the 48 general actions. The other 13 belong to the separate `coven.automations.psyche.*` integration. Check the running daemon before using any action. Unversioned actions and the definition, run, occurrence, health, and scheduler reads return their data in `event.payload`. Versioned commands, event pages, and receipt reads return it in a top-level `result`; a versioned command that commits also returns an event.
 
 ### Unversioned actions
 
@@ -113,6 +113,7 @@ The daemon advertises 43 `coven.automations.*` action ids. Unversioned actions a
 | `coven.automations.command.v1` | `envelope` | a `coven.automations.v1` command response |
 | `coven.automations.mission.submit.v1` | mission payload and `adoptionKey` | submitted mission or typed refusal |
 | `coven.automations.mission.cancel.v1` | `missionId` and `adoptionKey` | cancellation outcome |
+| `coven.automations.mission.recover.v1` | `expectedPrincipalId`, `missionId`, `attemptId`, `evidenceDigest`, `disposition` and `adoptionKey` | fence one verified stopped attempt |
 
 ### Reads, history, and events
 
@@ -130,7 +131,11 @@ The daemon advertises 43 `coven.automations.*` action ids. Unversioned actions a
 | `coven.automations.doctor.v1` | none | bounded owner-local diagnostic report in `result` |
 | `coven.automations.explain.v1` | `id` | `explanation` in `event.payload` |
 | `coven.automations.occurrence.leases.v1` | optional `automationId`, `limit`, `cursor` | minimized lease diagnostics in `result` |
-| `coven.automations.mission.get.v1` | `missionId` | current mission view |
+| `coven.automations.mission.owner.v1` | none | `principalId` and `ownerFenceVersion` |
+| `coven.automations.mission.report.v1` | `missionId`, `expectedPrincipalId` | owner-checked report from the mission and its source event in one snapshot |
+| `coven.automations.mission.get.v1` | `missionId` | current mission view, or versioned owner inspection with `inspection: true` and `expectedPrincipalId` |
+| `coven.automations.schedule.preview.v1` | `from`, `to` | [schedule preview](/docs/reference/automations-scheduling#previewing-a-schedule) |
+| `coven.automations.run.reconcile.preview.v1` | `runId` | recovery decision and supporting evidence without applying it |
 | `coven.automations.receipt.get.v1` | `id` | `receipt` and `verification` |
 | `coven.automations.events.read.v1` | `stream`; optional `after` or `from`, `limit` | an event page with `nextAfter` and a `checkpoint` |
 | `coven.automations.events.subscribe.v1` | `stream`; optional `after` or `checkpoint` | up to 100 events and a new `checkpoint` |
@@ -280,6 +285,10 @@ An exact replay returns `reason: "replayed previously adopted retry"` and opens 
 
 ### Cancellation and recovery
 
+Check `coven automations --help` and the running daemon's capabilities first. CLI 0.5.3 lacks the following operator commands. On compatible builds, use `coven automations events` for committed events in order. To follow one run, select `--stream run --id <run-id>` and pass the previous page's cursor to `--after`.
+
+Use `coven automations reconcile <run-id> --dry-run` to see which recovery the evidence supports. The preview cannot change a run or prove that an orphan has stopped. To request cancellation of an active run, use `coven automations cancel <run-id> --expected-state running` and inspect the resulting state. A pending cancellation still needs confirmation.
+
 To cancel a run, send `coven.automations.run.cancel.v1` with the run id, the current attempt id from the run's `attempts`, and its session id. Cancellation stays a request until Coven confirms the session stopped; read the run's `cancellation` record for its state.
 
 To cancel by occurrence or attempt instead, without a session id, send `coven.automations.occurrence.cancel.v1` with `occurrenceId` or `coven.automations.attempt.cancel.v1` with `attemptId`, plus an `adoptionKey` and an optional `reason` of at most 500 characters (default `"cancelled by the owner"`):
@@ -349,7 +358,7 @@ Run reads expose `delivery.target`, `state`, `noticeId`, `reason`, `recordedAt`,
 
 ## Familiar missions
 
-Missions are one-off familiar work carried by the automation command envelope. Current source M0 implements submit, get, and cancel, and can launch a read-only diagnosis mission through the trusted Runtime Authority adapter when the daemon advertises and enforces the `r0-read.2` envelope. A mission must carry valid project-read scopes for the adapter to authorize reads; a scope-less submission may be recorded but does not launch and settles `unavailable` with `authority_unavailable`. No refusal permits fallback to an ambient-authority session. Discover the running daemon's `missionEnvelopes` on the `coven.automations` capability; each advertised envelope includes its exact descriptor digest. A different envelope or digest returns `CAPABILITY_UNSUPPORTED` with `details.supportedEnvelopes`. A capability declaration does not grant authority, and source support does not establish availability in a released build.
+Missions are one-off familiar work carried by the automation command envelope. Current source supports submission, inspection, cancellation and narrowly scoped recovery. It can launch a read-only diagnosis mission through the trusted Runtime Authority adapter when the daemon advertises and enforces the `r0-read.2` envelope. A mission must carry valid project-read scopes for the adapter to authorize reads; a scope-less submission may be recorded but does not launch and settles `unavailable` with `authority_unavailable`. No refusal permits fallback to an ambient-authority session. Discover the running daemon's `missionEnvelopes` on the `coven.automations` capability; each advertised envelope includes its exact descriptor digest. A different envelope or digest returns `CAPABILITY_UNSUPPORTED` with `details.supportedEnvelopes`. A capability declaration does not grant authority, and source support does not establish availability in a released build.
 
 ```bash
 coven missions envelopes --json
@@ -359,6 +368,10 @@ coven missions watch <mission-id> --json
 coven missions cancel <mission-id> --adoption-key cancel-example-0001 --json
 ```
 
+On builds with `inspect`, read `coven missions owner --json` and preserve the principal with the original request and adoption key. Use `coven missions --expected-principal <owner> inspect <mission-id> --json` to check the exact mission and require inspection version 1. An unavailable mission can identify a missing harness, unsupported build, missing key, missing scopes or project or policy restriction. Keep the original status visible when inspection is unavailable.
+
+A recovery hold keeps the project slot occupied. Offer a permanent fence only if inspection reports `fence_stopped_attempt` and the owner confirms the exact attempt and signed evidence. The daemon verifies the evidence digest, identity and stop conditions. The outcome stays unknown even when capacity is released. Keep the original evidence and use a new adoption key for this distinct decision. If verification fails, leave the hold intact and seek operator review.
+
 A mission submit may include `scopes`: one to thirty-two closed filesystem scopes of the form `{ kind: "filesystem", root: "project", path, access: "read", recursive }`. Omit the field for none; an empty list is refused. Paths must be relative and narrow, with no root-wide path, `..`, glob, absolute or drive-qualified spelling. Workspace roots and writes are refused. The daemon validates scopes against the read service's rules, stores canonical JSON, returns the scopes in each mission view, and includes them in adoption identity. Changed scopes under the same adoption key are `ADOPTION_REPLAY_MISMATCH`. These scopes bound the files the trusted adapter may read; they do not enable writes or certify containment. A scope-less mission cannot launch. Clients must discover support rather than send the field to older closed-envelope daemons.
 
 Only a completed mission exposes its bounded report artifact. If the harness
@@ -367,4 +380,4 @@ reports an error or produces no result, the mission reads `failed` with
 Ambiguous execution remains `reconciling` until recovery evidence settles it.
 M0 does not produce a patch or grant write access.
 
-These commands call the running daemon over its owner-only socket or pipe; they never emulate a launch through the in-process action path. Submit accepts a JSON file or `--json -` for stdin. The daemon validates the payload, binds the principal from transport authority, and projects the mission's state. Submit and cancel generate an adoption key when omitted; keep the emitted key for reconciliation. Exit status `3` means the command may have applied but no answer proved its outcome: inspect the mission and reuse the same key for exact replay rather than submitting new work. Watch polls until a terminal view; its interval is configurable from 100 to 60,000 milliseconds. The complete payload and authority rules are in the [pinned mission contract](https://github.com/OpenCoven/coven/blob/54878e97c6bfa127b1159e4e52f56eeb399d946a/docs/architecture/coven-automations-missions.md).
+These commands call the running daemon over its owner-only socket or pipe; they never emulate a launch through the in-process action path. Submit accepts a JSON file or `--json -` for stdin. The daemon validates the payload, binds the principal from transport authority, and projects the mission's state. Submit and cancel generate an adoption key when omitted; keep the emitted key for reconciliation. Exit status `3` means the command may have applied but no answer proved its outcome: inspect the mission and reuse the same key for exact replay rather than submitting new work. Watch polls until a terminal view; its interval is configurable from 100 to 60,000 milliseconds. The complete payload and authority rules are in the [pinned mission contract](https://github.com/OpenCoven/coven/blob/1e058d4801d716a35c8e1163375d97be7e867748/docs/architecture/coven-automations-missions.md).

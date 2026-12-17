@@ -18,6 +18,7 @@ coven engine status          # resolved engine path, source, version, pin state
 coven engine status --json   # machine-readable
 coven engine install         # download the pinned engine into ~/.coven/engine
 coven engine install --version <v> --force   # specific version, reinstall
+coven engine update          # request the latest stable engine
 coven engine which           # print the engine binary path (exit 1 if none)
 ```
 
@@ -26,6 +27,8 @@ coven engine which           # print the engine binary path (exit 1 if none)
 ```bash
 "$(coven engine which)" --version
 ```
+
+Check `coven engine status` before and after an update. Installation without a version uses the CLI pin. An update without a version selects the latest stable release. Check any `COVEN_ENGINE_BIN` override if the active version did not change. If the version probe fails, check that the selected binary can start and report its version. You can share the failing phase without sharing the process output.
 
 ## Engine passthrough
 

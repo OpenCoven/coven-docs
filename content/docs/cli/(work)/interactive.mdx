@@ -13,20 +13,24 @@ Run `coven` with no arguments when you want Coven to open its interactive front 
 coven
 ```
 
-Run `coven chat` — or its identical alias `coven tui` — when you want to be explicit:
+For an explicit interactive session, choose one of these commands.
 
 ```bash
 coven chat
 coven tui
 ```
 
-The interactive surface is designed for humans who do not want to memorize subcommands. It starts with setup checks and safe first actions before launching a harness.
-
 ## Default interactive runtime
 
-The default interactive path is the managed `coven-code` engine. `coven`, `coven chat`, and `coven tui` all resolve the same hand-off: Coven looks for `coven-code` on `PATH`, under `~/.coven/engine`, or under `~/.coven-code/bin`, and then execs into [Coven Code](/docs/coven-code).
+By default, `coven`, `coven chat` and `coven tui` open [Coven Code](/docs/coven-code). Run `coven engine which` to see the executable. Coven checks a runnable `COVEN_ENGINE_BIN` override, the selected managed version, absolute directories on `PATH`, then the legacy home installation, in that order.
 
-On the first interactive run, if that managed engine is missing, Coven offers to install the pinned, checksum-verified engine automatically. You can also provision it ahead of time with `coven engine install`.
+If the engine is missing, an interactive terminal can offer to install the pinned, checksum-verified build. Read the prompt before confirming. You can decline and return later with `coven engine install`. A [direct harness run](/docs/cli/run) can work without Coven Code.
+
+## Native terminal options
+
+Check `coven tui --help` first. CLI 0.5.3 lacks these flags. On builds that list them, `coven tui --native` opens native chat without the engine. Use `coven tui --browser` for the terminal browser or supply a public GitHub project as `ORG/REPO`. Press F2 for chat. Opening remote content requires network access.
+
+Set `COVEN_NATIVE_TUI=1` to opt into native mode for interactive entry points. Unset it to return to the default. Native mode takes precedence over the legacy shell.
 
 Set `COVEN_LEGACY_TUI=1` only when you temporarily need the older in-process slash shell. It is a deprecated compatibility escape hatch, not the recommended default, and it will be removed in a future release.
 
@@ -47,7 +51,7 @@ coven --theme light doctor
 
 ## Terminal routing
 
-When stdin and stdout are both terminals, `coven` opens the managed interactive UI. When you pass a bare prompt, Coven routes the text as a Cast prompt instead of opening the interactive surface:
+The managed and native interfaces need a terminal on both stdin and stdout. When you pass a bare prompt, Coven routes the text as a Cast prompt instead of opening the interactive surface:
 
 ```bash
 coven "summarize the current project"
