@@ -20,12 +20,12 @@ project detection, daemon/socket status, and supported harness CLIs.
 
 | Area | What to look for |
 | --- | --- |
-| Installed binary | In the CLI release that includes OpenCoven/coven#1124, the `Install` / `Installs` output lists every `coven` executable visible on `PATH` in resolution order, with how each was installed (npm and its prefix, `cargo install`, source build, legacy coven-code installer) and which entry is the running process. Until then, Doctor prints the older path-only list. When more than one exists, each shadowed copy gets its exact removal command, and when one of them is an npm install Doctor reports where `npm install -g` currently writes. In that release, JSON reports `install:conflicts` with the copy count and each copy's origin kind (for example `active: npm; shadowed: npm, cargo install`), but no paths, npm prefixes, or removal commands. This check appears first because every later diagnostic must describe the binary you intended to run. |
+| Installed binary | CLI 0.5.3 shows an `Install:` line or an `Installs:` block in PATH order. It identifies the running copy and recognized origins, including npm prefixes, Cargo installs, source builds and the legacy engine installer. Older releases may show paths only. |
 | Store | The path Coven will use for local state. Defaults to `~/.coven` unless `COVEN_HOME` is set. |
 | Project | Whether the current directory resolves to a git/project root. |
 | Daemon | Whether the daemon is running, stale, or stopped, and which local IPC endpoint it owns. |
 | Harnesses | Whether Codex, Claude Code, GitHub Copilot CLI, or the managed Coven Code engine is available. |
-| Engine | Which `coven-code` Coven will run and whether it meets the minimum version. In the CLI release that includes OpenCoven/coven#1124, an advisory `[--]` line names a `coven-code` that is first on `PATH` but is not the engine Coven runs; JSON reports the same condition as the path-free `engine:path` warning. |
+| Engine | Which `coven-code` Coven will run and whether it meets the minimum version. CLI 0.5.3 shows an advisory `[--]` when the first engine on `PATH` differs from the selected engine. JSON reports the path-free `engine:path` warning. |
 | Next steps | A provider-specific install, `coven setup <provider>`, or `coven run <harness> "..."` command. |
 
 `doctor` does not inspect provider credential stores and does not silently run a
@@ -34,7 +34,7 @@ paid usage, so it remains a separately consented `coven setup` action.
 
 ## Shadowed installs
 
-When Doctor prints an `Installs:` block, more than one `coven` is on `PATH` and the first entry answers every command. Until the CLI release that includes OpenCoven/coven#1124, Doctor still prints the older path-only list; treat the block below as the forthcoming format. Do not reinstall repeatedly; read the block, which already names each copy's origin and the command that removes it:
+An `Installs:` block shows multiple paths. The first entry normally wins when you type `coven`. Before using any `remove:` suggestion, [compare the resolved paths](/docs/cli/install-debugging#more-than-one-coven-on-path). CLI 0.5.3 can list the same installation twice when one path is a symbolic link.
 
 ```text
 Installs:
@@ -45,9 +45,9 @@ Installs:
        remove: cargo uninstall coven-cli
 ```
 
-The first entry wins. Keep one install per machine: remove the shadowed copies with the commands above, then re-check with `coven --version`.
+If two paths point to the same command, keep the installation. It is safe to leave both PATH entries in place. If they identify separate installations, keep the one you want and use the matching package manager to remove any unwanted copy.
 
-Run each `remove:` command, then confirm one copy remains and it is the version you expect:
+Open a new terminal and check which command and version it selects.
 
 <Platform only="macos linux">
 
@@ -69,7 +69,7 @@ coven doctor
 
 </Platform>
 
-In the CLI release that includes OpenCoven/coven#1124, when copies conflict and at least one is an npm install, Doctor also asks npm where `npm install -g` writes and prints the answer as the last line of the `Installs:` block. A `[!!]` line means that prefix holds a shadowed copy or no `coven` on `PATH` at all, so the documented upgrade command never touches the binary your shell runs; the line ends with the upgrade command for the active copy. If npm is missing or does not answer within five seconds, Doctor leaves the line out. For an npm active copy, use this prefix-explicit upgrade until the extra copies are gone:
+When Doctor finds multiple entries including an npm installation, it asks npm where a global upgrade will write. A `[!!]` warning on the prefix line means the upgrade would miss the active copy. If npm is missing or does not answer within five seconds, Doctor omits that line. To upgrade the active npm installation, substitute its verified prefix for `<active-prefix>`.
 
 ```sh
 npm install -g --prefix <active-prefix> @opencoven/cli@latest
