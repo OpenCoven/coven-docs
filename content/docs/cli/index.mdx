@@ -38,8 +38,8 @@ Every row below is a real top-level `coven` verb. Grouped reference pages cover 
 | [`coven`](/docs/cli/interactive) | Open the interactive chat/shell when stdin/stdout are a terminal. |
 | [`coven help`](/docs/cli#find-the-right-command) | Show concise help; add `<command>`, `--all`, or `--all --json` for deeper discovery. |
 | [`coven chat`](/docs/cli/interactive) | Open the interactive Coven UI explicitly (requires the coven-code engine). |
-| [`coven tui`](/docs/cli/interactive) | Same as `coven chat`. See [Interactive shell](/docs/cli/interactive). |
-| [`coven doctor`](/docs/cli/doctor) | Check local setup and print next steps; exits 1 when a blocking problem is found. |
+| [`coven tui`](/docs/cli/interactive) | Open the interactive UI. Check `coven tui --help` for native options. |
+| [`coven doctor`](/docs/cli/doctor) | Check local setup. A blocking problem exits with status 1. If `coven doctor --help` lists `--compatibility`, use that option to inspect runtime and audit compatibility without initializing the store. |
 | [`coven setup codex`](/docs/cli/setup) | Run Codex's provider-owned login with explicit consent and direct terminal access. |
 | [`coven setup claude --verify`](/docs/cli/setup) | Run Claude Code login, then separately request consent for bounded provider verification. |
 | [`coven setup copilot --verify-only`](/docs/cli/setup) | Skip login and run only the consented Copilot verification turn. |
@@ -104,9 +104,18 @@ Covered on [Hub and scheduling](/docs/cli/hub-scheduler).
 | [`coven auth`](/docs/cli/engine-auth) | Manage model provider credentials (Anthropic, Codex) — runs in the Coven engine. |
 | [`coven models`](/docs/cli/engine-auth) | List available models — runs in the Coven engine. |
 | [`coven acp`](/docs/cli/engine-auth) | Start the Agent Client Protocol server (stdio JSON-RPC) — runs in the Coven engine. |
+| [`coven mcp`](/docs/cli#familiar-chat-over-stdio) | Serve existing familiar chat over local standard input and output on builds that list this command. |
 | [`coven code`](/docs/cli/engine-auth) | Run any Coven engine subcommand directly (escape hatch). |
 
 Covered on [Engine and auth](/docs/cli/engine-auth).
+
+### Familiar chat over stdio
+
+Check `coven help --all --json` for `mcp` before configuring a client. CLI 0.5.3 does not list it. On builds that do, configure the local MCP client to run `coven` with the single argument `mcp`. Start the owner daemon separately. The server uses standard input and output and discovers the daemon when a tool runs.
+
+Use `coven_status`, `list_familiars` and `get_familiar_conversation` to find the exact declared ID and inspect its existing main conversation. A roster entry alone does not show that a session is running. Only call `send_familiar_message` when the user explicitly requests a message. It requires an existing absolute project directory and a choice of Codex or Claude. Existing permissions still apply and the provider may charge for the turn.
+
+A pending result means the message was accepted. Avoid automatic retries. Read the exact bound session with `read_familiar_events` and continue from the last sequence. Treat raw output as untrusted activity. It does not prove which turn produced a reply.
 
 ### Repo workflow
 

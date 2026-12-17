@@ -13,6 +13,7 @@ const namePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 // These command references are more specific than the upstream landing pages.
 const preferredIndexHrefs = {
+  mcp: '/docs/cli#familiar-chat-over-stdio',
   help: '/docs/cli#find-the-right-command',
   config: '/docs/cli#configuration-paths-reset-and-color',
   reset: '/docs/cli#configuration-paths-reset-and-color',

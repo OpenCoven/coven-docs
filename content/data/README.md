@@ -1,12 +1,12 @@
 # CLI help capture
 
-`coven-cli-help.json` is the unedited, pretty-printed output of `coven help --all --json`. It records 44 public commands in six groups. The companion provenance file records its SHA-256, the capture's CLI version and source commit, and the reviewed `docs/source-lock.json` pin.
+`coven-cli-help.json` is the unedited, pretty-printed output of `coven help --all --json`. It records 46 public commands in six groups. The companion provenance file records its SHA-256, the capture's CLI version and source commit, and the reviewed `docs/source-lock.json` pin.
 
-The current capture came from `coven v0.5.0-4-g1324d387`. Its CLI definition and help catalog have identical Git blobs at the captured source commit and the reviewed pin:
+The current capture came from `coven v0.5.3-146-g1e058d48 (engine not installed, pinned 0.9.3)`. Its CLI definition and help catalog have identical Git blobs at the captured source commit and the reviewed pin:
 
-- [CLI definition and command dispatch](https://github.com/OpenCoven/coven/blob/09e656717f8d8c2e031847122edd979a4754ed90/crates/coven-cli/src/main.rs)
-- [Help groups and serializer](https://github.com/OpenCoven/coven/blob/09e656717f8d8c2e031847122edd979a4754ed90/crates/coven-cli/src/help.rs)
-- [Owning help-disclosure tests](https://github.com/OpenCoven/coven/blob/09e656717f8d8c2e031847122edd979a4754ed90/crates/coven-cli/tests/help_disclosure.rs)
+- [CLI definition and command dispatch](https://github.com/OpenCoven/coven/blob/1e058d4801d716a35c8e1163375d97be7e867748/crates/coven-cli/src/main.rs)
+- [Help groups and serializer](https://github.com/OpenCoven/coven/blob/1e058d4801d716a35c8e1163375d97be7e867748/crates/coven-cli/src/help.rs)
+- [Owning help-disclosure tests](https://github.com/OpenCoven/coven/blob/1e058d4801d716a35c8e1163375d97be7e867748/crates/coven-cli/tests/help_disclosure.rs)
 
 This is an opaque source-build identity, not a published release claim. The runtime capture is checked against source, not a reproducible-build attestation. Local checks do not execute an arbitrary installed Coven binary or fetch upstream source. The hosted source-freshness gate separately watches the CLI definition and help catalog for upstream changes.
 
@@ -20,7 +20,7 @@ This is an opaque source-build identity, not a published release claim. The runt
 
 `pnpm check:cli-docs` checks the capture hash (with CRLF normalized to LF), schema, source pin and watched paths, unique groups/commands, public-only entries, canonical docs origins, redirect destinations, heading fragments, and a linked command-map row for every command. Mutating the snapshot requires an explicit provenance update and review; the hash alone does not prove upstream correctness.
 
-Some index links are intentionally more specific than the help catalog: `help` links to discovery instructions, `config` and `reset` to their CLI section, `completions` and `kill` to their own examples, `memory` to the command's observability reference, and `familiar-ledger` to its section of the repo-workflow page. Both the unchanged upstream URL and the preferred index destination must resolve. The setup URL retains its existing redirect.
+Some index links are intentionally more specific than the help catalog: `mcp` links to familiar chat over stdio, `help` links to discovery instructions, `config` and `reset` to their CLI section, `completions` and `kill` to their own examples, `memory` to the command's observability reference, and `familiar-ledger` to its section of the repo-workflow page. Both the unchanged upstream URL and the preferred index destination must resolve. The setup URL retains its existing redirect.
 
 # Platform data
 

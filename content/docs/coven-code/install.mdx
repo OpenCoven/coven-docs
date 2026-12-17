@@ -1,7 +1,7 @@
 ---
 title: "Install"
-summary: "Install Coven Code through the @opencoven/coven-code npm package, release archives, or source builds."
-description: "Installation guide for Coven Code, including recommended npm install, the companion Coven daemon CLI, GitHub Releases archives, source builds, upgrades, and verification."
+summary: "Install a managed Coven Code engine, verify a release archive or build from source."
+description: "Select the engine used by the Coven CLI, check its version and update it separately from the daemon."
 read_when:
   - You need to install Coven Code
   - You are choosing between @opencoven/coven-code and @opencoven/cli
@@ -12,40 +12,23 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 ## Recommended Install
 
-Install the Coven Code package:
-
-```sh
-npm install -g @opencoven/coven-code
-```
-
-Then open a new terminal and verify the command:
-
-```sh
-coven-code --version
-coven-code
-```
-
-This installs the `coven-code` binary and the `coven-cave` compatibility alias. You can also run it without a permanent install:
-
-```sh
-npx @opencoven/coven-code
-```
-
-## The Coven Daemon CLI
-
-The bare `coven` command ships separately with `@opencoven/cli`, the Coven daemon CLI. When `coven-code` is on `PATH`, `coven` and `coven tui` exec into Coven Code automatically (opt out with `COVEN_LEGACY_TUI=1`):
+For the interactive Coven CLI, install the CLI and let it manage the engine. If you already have `coven`, skip the npm command.
 
 ```sh
 npm install -g @opencoven/cli
-coven --version
-coven doctor
-coven tui
+coven engine install
+coven engine status
+coven chat
 ```
 
-Install it when you want daemon workflows (`coven daemon`, `coven sessions`, `/coven` from the TUI); Coven Code itself does not require it.
+The CLI verifies the release against its pin. The managed binary can work even when your shell cannot find a standalone `coven-code` command. Use `coven engine which` to see what will run. For a standalone executable without the daemon CLI, choose an archive below.
 
-<Callout type="warn" title="Prefer one install channel per binary">
-Avoid keeping stale copies from several install paths on `PATH`. If `which coven-code` (or `Get-Command -All coven-code` in PowerShell) points somewhere unexpected, uninstall the old channel before debugging provider or daemon behavior.
+## The Coven Daemon CLI
+
+The separate `@opencoven/cli` package provides `coven daemon`, `coven sessions` and the managed interactive entry point. The older `@opencoven/coven-code` npm package can lag behind GitHub releases. It does not provide the daemon CLI.
+
+<Callout type="warn" title="Check the selected executable">
+Compare `coven engine which` with the command your shell selects. Check the [engine lookup order](/docs/cli/interactive#default-interactive-runtime) before removing any installation.
 </Callout>
 
 ## Manual Release Archives
@@ -62,11 +45,7 @@ coven-code --version
 
 <Platform only="macos">
 
-A downloaded binary may keep a quarantine flag. If you trust the release you downloaded, clear it with:
-
-```sh
-xattr -rd com.apple.quarantine /path/to/coven-code
-```
+If macOS blocks the download, stop and verify the archive, source and platform. Keep macOS protections enabled. Use a verified managed install or ask the maintainer about the release.
 
 </Platform>
 
@@ -80,15 +59,11 @@ cd coven-code/src-rust
 cargo build --release --package claurst
 ```
 
-The internal Rust crate names still use `claurst-*` for upstream merge compatibility. In short: the Rust workspace package is `claurst`, the installed binary it builds is `coven-code`, and the npm distribution is `@opencoven/coven-code`.
+The Rust workspace package is `claurst`. Its release binary is `coven-code`.
 
 ## Upgrade
 
-For the Coven Code package:
-
-```sh
-npm install -g @opencoven/coven-code@latest
-```
+For a managed engine, choose `coven engine update` to request the latest stable release. Use `coven engine install` for the version pinned by your CLI. Close any active engine sessions before replacing a standalone binary. Verify the replacement before removing the previous copy.
 
 For the Coven daemon CLI:
 
@@ -100,14 +75,6 @@ Settings under `~/.coven-code` and daemon state under `~/.coven` are preserved.
 
 ## Verify The Install
 
-Run:
-
-```sh
-coven-code --version
-coven-code --provider codex --print "Say installed"
-coven daemon status
-```
-
-The first command verifies the binary. The second verifies a headless prompt path after provider setup. The third verifies the local Coven daemon if you plan to use `/coven` from the TUI.
+For a managed install, run `coven engine status`. For a standalone binary, run `coven-code --version`. If you use the daemon, check `coven daemon status` separately. None of these checks requires a model turn. A live prompt uses the selected provider and may incur charges.
 
 If installation succeeds but launch fails, see [Troubleshooting](/docs/coven-code/troubleshooting).

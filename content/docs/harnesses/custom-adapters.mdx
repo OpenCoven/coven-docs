@@ -38,6 +38,12 @@ coven run grok --permission full "what is in this project?"
 
 Grok's headless runner never blocks on approvals: with `--permission` omitted it silently auto-cancels every tool call that would prompt (that is, every mutating call). Always pass `--permission full` or `--permission read-only` explicitly when running grok.
 
+## Experimental Antigravity recipe
+
+Check `coven adapter --help` and the recipes available in your build. On builds offering `agy`, install and authenticate Google's CLI separately before using `coven adapter install agy` and `coven adapter doctor agy`. Installing the recipe registers an external adapter. It does not add a built-in harness, sign you in or grant write access.
+
+The recipe declares its streaming protocol, effort flag and model listing command. A custom adapter must declare these capabilities explicitly. Support for one adapter does not imply that another accepts the same flags or stream frames.
+
 ## Adapter commands
 
 ```bash

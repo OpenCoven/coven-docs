@@ -32,6 +32,12 @@ Before each launch, Coven prints the exact command and asks for explicit consent
 
 `coven setup` requires an interactive TTY. It fails closed with a `non_tty` outcome when stdin, stdout, or stderr is not a terminal.
 
+## Resume after an interruption
+
+If you do not want to continue, enter `n` and press Enter. Submit an answer only after reading the prompt. On CLI 0.5.3, ending input after typing a partial answer such as `y` can still start the command. Newer source builds cancel an answer that ends without Enter.
+
+A provider may have saved a login before a terminal closed or verification stopped. Check the account in the provider CLI before repeating login. Run `coven doctor` in the same terminal to check the executable. If you still need to sign in, run setup for that provider alone, for example `coven setup codex`. You can skip optional verification.
+
 ## Optional verification
 
 Login success does not prove that a provider can complete a real turn. Add `--verify` to request a separate bounded verification after login:

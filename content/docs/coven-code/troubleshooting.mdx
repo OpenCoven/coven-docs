@@ -69,7 +69,7 @@ which coven
 which coven-code
 ```
 
-If several installs exist, keep one channel per binary. Coven Code ships as `@opencoven/coven-code`; the bare `coven` daemon CLI ships as `@opencoven/cli`. Installing a stale or unofficial package that also claims the `coven` bin makes the command depend on install order.
+Compare `coven engine which` and `coven engine status` with the shell result. The managed selection may differ from an older npm or standalone binary. Check the [lookup order](/docs/cli/interactive#default-interactive-runtime) before changing anything.
 
 <Platform only="macos linux">
 
@@ -83,11 +83,7 @@ chmod +x /path/to/coven-code
 
 <Platform only="macos">
 
-Clear the quarantine flag only for a release you trust:
-
-```sh
-xattr -rd com.apple.quarantine /path/to/coven-code
-```
+If macOS blocks an archive, check its origin and platform and keep the system protections enabled. Try the [managed installation](/docs/coven-code/install) or contact the release maintainer.
 
 </Platform>
 
@@ -149,7 +145,7 @@ Reset only the layer that is broken:
 For a support report, include:
 
 - Coven Code version from `coven-code --version`.
-- Install channel: `@opencoven/coven-code`, archive, or source.
+- Include the installation route, such as a managed engine, legacy npm package, archive or source build.
 - OS and CPU architecture.
 - Active provider and model, without secrets.
 - Output of `coven doctor` and `coven daemon status` if `/coven` is involved.
