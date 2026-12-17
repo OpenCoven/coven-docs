@@ -11,7 +11,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 Use this page to choose the install route first, then read the platform and deployment notes that match where Coven will run.
 
 <Callout type="warn" title="One route per machine">
-Each installed route below puts a `coven` on `PATH`, while the active-development route runs from the source tree instead. None of these routes notices the others. Two installed routes on one machine means two executables answering to `coven`, and an upgrade applied to the one your shell does not resolve looks like an upgrade that did nothing. Pick one installed route per machine; if you switch routes, remove the old install first (see [Uninstall](/docs/cli/uninstall)). The richer install-origin output from `coven doctor` ships with OpenCoven/coven#1124; until then Doctor prints the older path-only list.
+Choose one installed route. If two copies are on `PATH`, your shell may run a different copy from the one you upgraded. The active development build runs from the source tree. Before you [uninstall](/docs/cli/uninstall) an older copy, [compare the resolved paths](/docs/cli/install-debugging#more-than-one-coven-on-path) to check that the entries really are separate installs.
 </Callout>
 
 ## Choose The Canonical Install Route
@@ -41,7 +41,7 @@ On macOS and Linux the executable lands in `<prefix>/bin/coven`; on Windows it l
 npm install -g --prefix <prefix> @opencoven/cli@latest
 ```
 
-`coven doctor` prints the prefix that owns each npm install it finds once OpenCoven/coven#1124 ships; until then use `npm prefix -g` only to confirm where `npm install -g` writes in the current shell.
+In CLI 0.5.3, `coven doctor` shows the prefix for each npm installation it recognizes. Compare the active entry with `npm prefix -g` to see whether a global upgrade in this shell will reach it. Older versions may show paths only.
 
 ## Source Checkout Commands
 

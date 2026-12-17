@@ -25,7 +25,7 @@ If sessions are still running, let them finish, kill them, or archive them first
 
 ## Find Every Copy First
 
-Machines that have been through more than one install route, or more than one Node version, usually carry more than one `coven`. Uninstalling only the copy you remember leaves the others answering. Ask Doctor before removing anything. In the CLI release that includes OpenCoven/coven#1124, it lists every copy on `PATH`, how each was installed, and the command that removes it. Until then, Doctor still prints the older path-only list; treat the block below as the forthcoming format:
+Run Doctor before removing anything. In CLI 0.5.3 it lists commands on `PATH` in resolution order, identifies known install methods and suggests how to remove shadowed copies. Older versions may show paths only. First [compare the resolved paths](/docs/cli/install-debugging#more-than-one-coven-on-path). Two paths can lead to a single installation, so following a removal suggestion without checking could remove the copy you meant to keep.
 
 ```sh
 coven doctor
@@ -46,7 +46,7 @@ Remove the CLI using the same method you installed with. Doctor's origin label t
 
 ### npm global install
 
-A bare `npm uninstall -g` acts on the prefix of the currently active Node, which may not be the prefix that holds the copy you want gone. Name the prefix Doctor reported:
+A bare `npm uninstall -g` uses the current npm prefix. Confirm which prefix owns the installation you intend to remove, then substitute that directory for `<prefix>` and quote it if it contains spaces.
 
 The command is the same in every shell:
 

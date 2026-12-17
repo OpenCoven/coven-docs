@@ -57,7 +57,7 @@ flowchart LR
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | `coven: command not found` | Install dir not on `PATH`, or global install failed | Confirm install method, then add its bin dir to `PATH`. |
-| `coven` runs an old version after an upgrade | A second install is first on `PATH`, or `npm install -g` wrote to a different npm prefix than the one your shell resolves | Run `coven doctor`; the richer `Installs:` block format (OpenCoven/coven#1124) names every copy, its origin, and the removal command, while current releases print the older path-only list. See [More Than One coven On PATH](#more-than-one-coven-on-path). |
+| `coven` runs an old version after an upgrade | The npm prefix used for the upgrade may differ from the one your shell selects. | Check the active entry in `coven doctor` and compare it with `npm prefix -g`. See [More Than One coven On PATH](#more-than-one-coven-on-path). |
 | `coven` runs an old version via `npx` | Stale `npx` cache | Compare `coven --version` with `npm view @opencoven/cli version`; clear the cache and rerun. |
 | npm warns about a missing optional dependency | The native platform package did not resolve for your OS/CPU | Reinstall `@opencoven/cli` from the environment where you run it. |
 | `Unsupported platform` on install | OS/CPU is not covered by a published native package | Build from source, or use a supported platform / WSL2. |
@@ -65,7 +65,7 @@ flowchart LR
 
 ## Identify The Binary You Are Actually Running
 
-In the CLI release that includes OpenCoven/coven#1124, `coven doctor` prints this first as an `Install:` line (one copy, with its origin) or an `Installs:` block (several copies). Until then, Doctor prints the older path-only list. If `coven` does not run at all, list the candidates yourself:
+CLI 0.5.3 starts the Doctor report with an `Install:` line or an `Installs:` block. Older releases may show paths only. If you cannot run Doctor, list the candidates in your shell.
 
 <Platform only="macos linux">
 
@@ -89,7 +89,7 @@ Multiple entries mean more than one install is on your search path; continue wit
 
 ## More Than One coven On PATH
 
-This is the most common cause of "I upgraded and nothing changed". The first `coven` on `PATH` answers every command, so an upgrade applied to any other copy is invisible. Until the CLI release that includes OpenCoven/coven#1124, Doctor still prints the older path-only list; treat the block below as the forthcoming format. Doctor lists each copy in resolution order, says how it was installed, marks the one that is the running process, and prints the command that removes each shadowed copy:
+The first command on `PATH` normally wins. Upgrading another copy leaves that command unchanged. Doctor shows the running copy, recognized origins and removal suggestions. CLI 0.5.3 can count a symbolic link and its target as separate installations. **Check the paths before running any removal command.**
 
 ```text
 Installs:
@@ -100,17 +100,23 @@ Installs:
        remove: cargo uninstall coven-cli
 ```
 
-The first entry wins. Keep one install per machine: remove the shadowed copies with the commands above, then re-check with `coven --version`.
+With Node.js installed, run the following command once for each path. Replace the quoted example with the full path to the executable or npm launcher. Use the same command in a Unix shell or PowerShell.
 
-Run the `remove:` commands, then confirm a single copy remains and the daemon is running that same binary:
+```sh
+node -p "require('node:fs').realpathSync.native(process.argv[1])" "/absolute/path/to/coven"
+```
+
+If the resolved paths match, keep the installation. You can leave both PATH entries in place. Different launchers can also belong to the same package, especially on Windows. For npm, compare the resolved prefix directories using the same command. If either lookup fails or the ownership is unclear, leave both entries in place until you can identify the active copy.
+
+For genuinely separate installations, use the matching package manager to [uninstall](/docs/cli/uninstall) only an unwanted copy. Open a fresh terminal and verify the version and daemon status.
 
 ```sh
 coven doctor
-coven daemon restart
-coven doctor
+coven --version
+coven daemon status
 ```
 
-If Doctor reports that `npm install -g` writes to a shadowed copy or to a prefix with no `coven` on `PATH`, upgrade the prefix that owns the active copy (for current releases, use the first path from `which -a coven` / `Get-Command -All coven` to identify it):
+If the global npm prefix differs from the active npm installation, substitute the verified active prefix for `<active-prefix>` to target the right copy.
 
 ```sh
 npm install -g --prefix <active-prefix> @opencoven/cli@latest
