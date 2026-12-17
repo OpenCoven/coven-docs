@@ -16,7 +16,7 @@ Coven Code is OpenCoven's agentic coding TUI: a local terminal workspace for cha
 It is not a hosted service. The TUI runs on your machine, reads project context from your current working directory, and sends model requests directly to the provider you connect. Provider credentials stay in the provider or local Coven Code auth store, while Coven daemon operations still go through the same authority boundary documented in [daemon security](/docs/daemon/security).
 
 <Callout type="info" title="Name and command shape">
-The product name is **Coven Code** and the binary is `coven-code`, installed from the [`@opencoven/coven-code`](https://www.npmjs.com/package/@opencoven/coven-code) npm package along with the `coven-cave` alias. The bare `coven` command belongs to the separate Coven daemon CLI (`@opencoven/cli`), which execs into Coven Code for `coven` and `coven tui` when `coven-code` is on `PATH`.
+[Install Coven Code](/docs/coven-code/install) as the managed engine for `coven chat` or download a standalone `coven-code` release. The separate `@opencoven/cli` package provides the `coven` command and the daemon.
 </Callout>
 
 ## When To Use Coven Code
@@ -33,14 +33,13 @@ If you only need daemon lifecycle commands, start with the [CLI Reference](/docs
 
 ## Installed Commands
 
-Two npm packages cooperate here:
+Choose the command that matches your installation.
 
 | Command | Ships with | Purpose |
 | --- | --- | --- |
-| `coven-code` | `@opencoven/coven-code` | The Coven Code binary. Use it directly for provider, model, and print-mode flags. |
-| `coven-cave` | `@opencoven/coven-code` | Compatibility alias for the same binary. |
-| `coven` | `@opencoven/cli` | Main Coven daemon CLI. When `coven-code` is on `PATH`, interactive entry execs into Coven Code (opt out with `COVEN_LEGACY_TUI=1`). |
-| `coven tui` | `@opencoven/cli` | Open the Coven Code TUI from the Coven command namespace. |
+| `coven-code` | Standalone release or source build | The Coven Code binary. Use it directly for provider, model, and print-mode flags. |
+| `coven` | `@opencoven/cli` | Manage the daemon and open an interactive session from a terminal. |
+| `coven chat` or `coven tui` | `@opencoven/cli` | Open the [interactive UI](/docs/cli/interactive) with the selected engine by default. |
 
 ## Local State
 
@@ -50,16 +49,12 @@ daemon owns `~/.coven` by default, including the session ledger and the local
 IPC endpoint (`~/.coven/coven.sock` on Unix-like hosts or an owner-only named
 pipe on Windows).
 
-Those directories are related but not interchangeable:
-
-- Delete `~/.coven-code` only when you want to reset Coven Code's TUI and account state.
-- Delete `~/.coven` only when you intend to erase local Coven daemon state shared by CLI, Cave, and other clients.
-- If you set `COVEN_HOME`, make sure daemon-aware workflows and `/coven` point to the same Coven home.
+Keep both directories intact during an upgrade or reinstall. See [Uninstall](/docs/coven-code/uninstall) for the scope of each command. If you set `COVEN_HOME`, make sure daemon-aware workflows and `/coven` point to the same Coven home.
 
 ## Core Pages
 
 <Cards>
-  <Card title="Install Coven Code" href="/docs/coven-code/install" description="Install through @opencoven/coven-code, download archives, or build from source." />
+  <Card title="Install Coven Code" href="/docs/coven-code/install" description="Use the managed engine, download an archive or build from source." />
   <Card title="Providers" href="/docs/coven-code/providers" description="Connect Anthropic and Codex, import Claude CLI credentials, and choose models." />
   <Card title="Commands" href="/docs/coven-code/commands" description="Use CLI flags and in-session slash commands for coding workflows." />
   <Card title="Configuration" href="/docs/coven-code/configuration" description="Understand settings, environment variables, state directories, and daemon integration." />

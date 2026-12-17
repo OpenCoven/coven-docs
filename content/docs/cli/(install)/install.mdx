@@ -19,6 +19,8 @@ Linux means `glibc`, including WSL2 distros that match the published Linux targe
 
 ## Install From npm
 
+Use Node.js 18 or newer with npm. Check `node --version` and `npm --version` in the terminal where you plan to run Coven. Keep optional dependencies enabled. The wrapper selects the native executable for the operating system and architecture reported by Node.js.
+
 Use `npx` or `pnpm dlx` for a one-off check:
 
 ```bash
@@ -33,6 +35,19 @@ npm install -g @opencoven/cli
 coven --version
 coven doctor
 ```
+
+### If the native executable will not start
+
+First check the platform table. A Linux x64 package needs glibc. On Apple Silicon, check which Node.js you are running with `node -p "process.arch"`. A translated x64 process selects the Intel package.
+
+For a global installation, compare `npm prefix -g` with the installation your shell selects. Run `npm list -g @opencoven/cli` there. If the native package is missing or damaged, replace `<version>` below with the installed CLI version before running the command.
+
+```sh
+npm install -g @opencoven/cli@<version> --include=optional
+coven --version
+```
+
+For a project installation, inspect its dependencies with the project's package manager. A global reinstall cannot repair that copy. Preserve your profile and project files. If the error mentions system resources, close unused applications and retry the version check first. See [install debugging](/docs/cli/install-debugging) for path and package checks.
 
 ## Install From A Source Checkout With Cargo
 
@@ -68,7 +83,7 @@ coven doctor
 
 `doctor` reports local store state, project detection, daemon/socket status, and supported harness availability. See [Doctor](/docs/cli/doctor) for how to read the output.
 
-If `doctor` reports a missing harness, install or authenticate that harness in the same environment, then re-run `coven doctor`.
+If your chosen harness is missing, [install its CLI](/docs/harnesses/installing) in the same environment and run `coven doctor` again. Use [provider setup](/docs/cli/setup) for authentication. Doctor can find an executable without confirming that its login still works.
 
 ## Related
 

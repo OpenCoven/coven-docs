@@ -22,6 +22,17 @@ coven daemon restart
 
 For the local access posture, see [Daemon security](/docs/daemon/security).
 
+## Owner-local capabilities
+
+Read the capability fields on the actual connection. Treat a missing field as unsupported. Source builds can expose the following operations ahead of the released CLI and the stable OpenAPI subset.
+
+- With `sessionDispatch`, use `POST /api/v1/dispatched-sessions` over owner IPC. Choose an explicit permission the adapter can enforce. An interactive read-only dispatch is refused. The daemon reserves the canonical root and rejects conflicting sessions in that directory, its ancestors and its descendants. If a dispatch becomes orphaned, check for live writers before considering `coven dispatch release`. A restart alone does not free the root.
+- With `coven.reply_attribution.v1` in `replyAttributionContracts`, read the daemon's recorded attribution, resolve the reference and check the bound conversation before continuing. Missing support leaves attribution unverified. Display names and copied reply text cannot establish authorship.
+- With `afsCommitReceipt`, the owner can inspect a recorded materialization through `GET /api/v1/afs/sessions/{id}/receipt?sessionId={sessionId}`. The read does not commit changes.
+- For Psyche adoption resolution, require `psyche.adoption_resolution.v1` in `adoptionResolutionContracts`, a valid `adoptionResolutionAuthorityId` and `adoptionResolutionRetention` equal to `indefinite`. Persist the authority and exact request identity before dispatch. If the answer is unknown or authority changes, reconcile the original request before retrying. A requested worker stop still needs settlement evidence.
+
+The [runtime API contract](https://github.com/OpenCoven/coven/blob/1e058d4801d716a35c8e1163375d97be7e867748/docs/API-CONTRACT.md) describes exact request bodies, finite check allowances, pinned role catalogs and terminal evidence.
+
 ## Claude scoped-write negotiation
 
 A newer owner-local daemon can advertise `sessionClaudeWriteScope: true` for the separate Claude `writeScope` launch document. TCP reports false and refuses the field. This flag describes parsing availability, not local runtime qualification or an authority grant; missing means unavailable. The document and execution profile are described under [Claude scoped writes](/docs/cli/run#claude-scoped-writes).

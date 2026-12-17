@@ -13,11 +13,17 @@ function changeCapture(inputs, mutate, recordNewHash = false) {
 
 test('current capture covers every public command and resolves the setup redirect', () => {
   const inputs = loadRepoCliHelpInputs();
-  assert.deepEqual(checkCliHelpContract(inputs), { commands: 45, groups: 6 });
+  assert.deepEqual(checkCliHelpContract(inputs), { commands: 46, groups: 6 });
   inputs.rawContract = inputs.rawContract.replace(/\r\n?/g, '\n').replaceAll('\n', '\r\n');
   assert.doesNotThrow(() => checkCliHelpContract(inputs));
   inputs.redirects.delete('/docs/reference/cli-setup');
   assert.throws(() => checkCliHelpContract(inputs), /missing route \/docs\/reference\/cli-setup/);
+});
+
+test('the MCP row leads to the familiar chat instructions', () => {
+  const inputs = loadRepoCliHelpInputs();
+  inputs.cliIndexSource = inputs.cliIndexSource.replace('/docs/cli#familiar-chat-over-stdio', '/docs/cli');
+  assert.throws(() => checkCliHelpContract(inputs), /CLI command map must link coven mcp/);
 });
 
 for (const [label, mutate] of [

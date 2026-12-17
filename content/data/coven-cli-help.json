@@ -52,7 +52,7 @@
         },
         {
           "name": "tui",
-          "summary": "Open the interactive Coven UI (same as `coven chat`)",
+          "summary": "Open the interactive Coven UI",
           "docsUrl": "https://docs.opencoven.ai/docs/cli/interactive"
         },
         {
@@ -100,6 +100,11 @@
           "name": "acp",
           "summary": "Start the Agent Client Protocol server (stdio JSON-RPC) — runs in the Coven engine",
           "docsUrl": "https://docs.opencoven.ai/docs/cli/engine-auth"
+        },
+        {
+          "name": "mcp",
+          "summary": "Expose existing familiar chat through a bounded owner-local stdio MCP server",
+          "docsUrl": "https://docs.opencoven.ai/docs/cli"
         },
         {
           "name": "code",

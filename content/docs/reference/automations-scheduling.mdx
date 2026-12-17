@@ -40,7 +40,7 @@ unsupported rule fails validation rather than being approximated.
 ## Time zones and daylight saving
 
 A routine's `timezone` is `utc` or an IANA time zone name such as
-`America/New_York`. Slots are wall-clock hours in that zone:
+`America/New_York`. Current source builds use the time-zone rules bundled with Jiff. Check the planner on the machine running the daemon, especially after local time-zone rules change. Slots are wall-clock hours in that zone.
 
 - A wall-clock time that does not exist because clocks spring forward is
   skipped. That day has no run.
@@ -181,9 +181,13 @@ cancellation commands themselves, see
 
 ## Previewing a schedule
 
-The daemon has no preview or dry-run action for schedules. To see how a rule
-resolves, compare it with the calendar cases above; to see an existing
-routine's next run, read `nextDueAt` from `coven.automations.health`.
+Check `coven automations --help` for `schedule`. CLI 0.5.3 lacks this command. On compatible builds, preview a window over the owner socket or pipe without creating work.
+
+```sh
+coven automations schedule --from 2027-01-04T00:00:00Z --to 2027-01-11T00:00:00Z --dry-run
+```
+
+The start is inclusive and the end is exclusive. Use RFC 3339 timestamps at most 15 days apart. Add `--automation` and a routine ID to narrow the result. The preview uses the planner's cursor and existing occurrence records. A slot marked `would_plan` is a projection. The preview reserves nothing. Earlier missed slots may collapse into the latest due slot. For an existing routine, `nextDueAt` in `coven.automations.health` shows the next due time.
 
 ## Refused vocabulary
 

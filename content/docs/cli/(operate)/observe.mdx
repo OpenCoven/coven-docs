@@ -42,6 +42,10 @@ coven calls <call-id>      # one call in detail
 
 Each command's empty state points at the file or flow that populates it, so a fresh install can navigate the ecosystem without reading source.
 
+On builds whose `coven run --help` lists `--caller-familiar`, pair it with `--familiar` to record a handoff. The ledger records the relationship without granting permission. The CLI and daemon use the SQLite store. Use a call ID for a focused read. The list has no pagination or automatic retention limit.
+
+A call closes once when its session completes, fails or is cancelled. An idle conversation has finished its turn. A missing or orphaned session can leave the outcome unknown. Keep the original call ID and check the session before starting more work.
+
 ## Relay configuration recovery
 
 The optional mobile relay transport is experimental. `coven memory mobile relay status --json` reports saved configuration rather than live connectivity. If `mobile/relay.json` under `COVEN_HOME` is corrupt, oversized or uses an unsupported version, configuration commands fail closed and name the recovery command. JSON decoding errors report the category and line/column without reproducing saved field names or values.
@@ -107,7 +111,9 @@ coven memory mobile relay disable
 coven memory mobile relay remove --endpoint wss://relay.example.test/ws
 ```
 
-At most four endpoints are retained. An explicit CA list replaces public roots for that endpoint while retaining hostname checks; it never disables TLS verification or changes pinned device identities. `add` preserves current enablement, `remove` disables access when the last endpoint is removed, and `enable` requires an existing host identity. Enabling relay access on an already-running daemon requires restart; disable and endpoint/trust changes cancel affected live workers. Status reports configuration counts and enablement, not live connectivity, broker URLs, rooms, credentials, or successful device acceptance. Direct HTTPS listener configuration is separate. Native fixtures and the [source transport contract](https://github.com/OpenCoven/coven/blob/0050dc5a7a717d6759dc2807dd6e6b305858dbcf/crates/coven-cli/src/mobile_memory/transport/README.md) do not establish real mobile/network acceptance or waive independent review.
+At most four endpoints are retained. An explicit CA list replaces public roots for that endpoint while retaining hostname checks; it never disables TLS verification or changes pinned device identities. `add` preserves current enablement, `remove` disables access when the last endpoint is removed, and `enable` requires an existing host identity. Enabling relay access on an already-running daemon requires restart; disable and endpoint/trust changes cancel affected live workers. Status reports configuration counts and enablement, not live connectivity, broker URLs, rooms, credentials, or successful device acceptance. Direct HTTPS listener configuration is separate. Native fixtures and the [source transport contract](https://github.com/OpenCoven/coven/blob/1e058d4801d716a35c8e1163375d97be7e867748/crates/coven-cli/src/mobile_memory/transport/README.md) do not establish real mobile/network acceptance or waive independent review.
+
+The relay manager checks for configuration and identity changes every second. It can reuse unchanged scheduling information, but admission and signed requests still check current authority. Invalid state stops affected work. Failed refreshes and unsuccessful connections back off from two to thirty seconds with jitter. A corrected setting may take another retry to appear. Connection status does not certify a device or guarantee that it is reachable.
 
 ### Returning-device v2 and migration limits
 

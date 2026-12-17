@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "sourceId": "coven-runtime-contract",
   "repo": "OpenCoven/coven",
-  "verifiedCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
+  "verifiedCommit": "1e058d4801d716a35c8e1163375d97be7e867748",
   "capture": {
     "command": "coven help --all --json",
-    "cliVersion": "coven audit-0050dc5a7a717d6759dc2807dd6e6b305858dbcf (engine not installed, pinned 0.9.3)",
-    "sourceCommit": "0050dc5a7a717d6759dc2807dd6e6b305858dbcf",
-    "sha256": "22b8d82c687ccefa2cffbb2a0d57409fd7cb9a8a30b4a89020b02539614592f7",
+    "cliVersion": "coven v0.5.3-146-g1e058d48 (engine not installed, pinned 0.9.3)",
+    "sourceCommit": "1e058d4801d716a35c8e1163375d97be7e867748",
+    "sha256": "75e3c478495eed6fd2ffff7a97c0ff74a4939395236d00e97f8b668d5b35582b",
     "repeatOutputIdentical": true
   },
   "groupCount": 6,
-  "commandCount": 45,
+  "commandCount": 46,
   "sourceBlobs": [
     {
       "path": "crates/coven-cli/src/help.rs",
-      "verifiedBlob": "69ad5b0e3fc619b63e171d606aeb9f4e9914dbdd",
-      "capturedSourceBlob": "69ad5b0e3fc619b63e171d606aeb9f4e9914dbdd"
+      "verifiedBlob": "cf4fa069c662b3a3090c1c7da6569e033169c203",
+      "capturedSourceBlob": "cf4fa069c662b3a3090c1c7da6569e033169c203"
     },
     {
       "path": "crates/coven-cli/src/main.rs",
-      "verifiedBlob": "77f0e956264569e0e933b9781756a77e9cb552bb",
-      "capturedSourceBlob": "77f0e956264569e0e933b9781756a77e9cb552bb"
+      "verifiedBlob": "43c69375426da615eca03ff8c67c41efa002dfa0",
+      "capturedSourceBlob": "43c69375426da615eca03ff8c67c41efa002dfa0"
     }
   ]
 }
