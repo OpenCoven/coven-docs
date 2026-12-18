@@ -22,14 +22,23 @@ function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+function isUnsafeMergeKey(key) {
+  return key === '__proto__' || key === 'constructor' || key === 'prototype';
+}
+
 function applyOverlay(target, patch, pathParts = []) {
   if (!isObject(target) || !isObject(patch)) {
     throw new TypeError(`OpenAPI overlay must merge objects at ${pathParts.join('.') || '<root>'}`);
   }
 
   for (const [key, value] of Object.entries(patch)) {
+    if (isUnsafeMergeKey(key)) continue;
     const nextPath = [...pathParts, key];
-    if (isObject(value) && isObject(target[key])) {
+    if (
+      Object.prototype.hasOwnProperty.call(target, key) &&
+      isObject(value) &&
+      isObject(target[key])
+    ) {
       applyOverlay(target[key], value, nextPath);
     } else {
       target[key] = value;
