@@ -1,5 +1,7 @@
 # Coven Documentation
 
+<img src="https://raw.githubusercontent.com/OpenCoven/.github/93d44fab673718401cf8374d1a579813c163db1b/profile/assets/readme-kit/reference.svg" width="100%" alt="" />
+
 Canonical public documentation for the Coven runtime, CLI, daemon, harness
 integrations, supported local API, and their operational and security
 contracts. The site is built with Next.js and Fumadocs.
