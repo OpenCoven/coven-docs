@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
             bottom: 0,
             left: 0,
             backgroundImage:
-              'linear-gradient(rgba(142,61,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(142,61,255,0.05) 1px, transparent 1px)',
+              'linear-gradient(rgba(147,134,208,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(147,134,208,0.05) 1px, transparent 1px)',
             backgroundSize: '60px 60px',
           }}
         />
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
             bottom: 0,
             left: 0,
             background:
-              'radial-gradient(ellipse 70% 60% at 25% 55%, rgba(142,61,255,0.13) 0%, transparent 65%)',
+              'radial-gradient(ellipse 70% 60% at 25% 55%, rgba(147,134,208,0.13) 0%, transparent 65%)',
           }}
         />
 
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
             right: '20px',
             bottom: '20px',
             left: '20px',
-            border: '1px solid rgba(142,61,255,0.18)',
+            border: '1px solid rgba(147,134,208,0.18)',
             borderRadius: '16px',
           }}
         />
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
             bottom: '20px',
             left: '20px',
             width: '3px',
-            background: '#8E3DFF',
+            background: '#9386D0',
             borderRadius: '3px 0 0 3px',
           }}
         />
@@ -95,7 +95,7 @@ export async function GET(req: NextRequest) {
               height="44"
               viewBox={`0 0 ${OPENCOVEN_LOGO_SIZE} ${OPENCOVEN_LOGO_SIZE}`}
               xmlns="http://www.w3.org/2000/svg"
-              style={{ borderRadius: '10px', boxShadow: '0 0 0 1px rgba(201,167,255,0.22)' }}
+              style={{ borderRadius: '10px', boxShadow: '0 0 0 1px rgba(147,134,208,0.22)' }}
             >
               <rect width={OPENCOVEN_LOGO_SIZE} height={OPENCOVEN_LOGO_SIZE} fill="#000000" />
               <path d={OPENCOVEN_LOGO_PATH} fill="#ffffff" fillRule="evenodd" clipRule="evenodd" />
@@ -115,10 +115,9 @@ export async function GET(req: NextRequest) {
                 style={{
                   fontSize: '10px',
                   fontWeight: 600,
-                  color: '#C9A7FF',
+                  color: '#9386D0',
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
-                  opacity: 0.7,
                 }}
               >
                 {section || 'Documentation'}
@@ -143,7 +142,7 @@ export async function GET(req: NextRequest) {
             <div
               style={{
                 fontSize: '18px',
-                color: 'rgba(201,167,255,0.6)',
+                color: '#9386D0',
                 fontWeight: 400,
                 letterSpacing: '-0.2px',
               }}
@@ -159,12 +158,12 @@ export async function GET(req: NextRequest) {
                 key={tag}
                 style={{
                   padding: '6px 14px',
-                  border: '1px solid rgba(142,61,255,0.20)',
+                  border: '1px solid rgba(147,134,208,0.20)',
                   borderRadius: '6px',
                   fontSize: '12px',
-                  color: 'rgba(201,167,255,0.75)',
+                  color: '#9386D0',
                   fontWeight: 600,
-                  background: 'rgba(142,61,255,0.07)',
+                  background: 'rgba(147,134,208,0.07)',
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
                 }}
